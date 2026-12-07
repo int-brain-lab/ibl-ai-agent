@@ -34,6 +34,8 @@ See `CHANGELOG_DATA.md` for further details.
   the user agrees. New dependency: `requests`.
 - The report check (GitHub Pages publishing and `ibl-submit`) now blocks text files it can't
   read or that are over 50 MB, and files that link outside the report folder.
+- Skill traceability guidelines in `AGENTS.md`: annotate generated code with references to the skill documentation that informed its 
+implementation to improve code maintainability and provenance.
 
 ### Changed
 - Scoped agent preflight and skill loading by task, reconciled download consent,
