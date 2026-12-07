@@ -47,6 +47,28 @@ Be terse. State results and decisions directly; do not restate context or recap 
 
 Only mention reading a skill or reference file when it materially changes what the user should expect (large file, changed plan) — not as a routine announcement for every read.
 
+## Traceability
+
+To support code maintainability and provenance, annotate code that draws directly on skill documentation using:
+
+`# @skill:<skill-name>:<relative-file-path>`
+
+This applies to all generated code, whether exploratory, temporary, or intended for reuse:
+- Scripts
+- Inline code executed through tools (e.g. Python, Bash)
+- Shell commands
+
+Place annotations at the beginning of each script or code snippet, using the skill directory name and the document's path relative to that directory, including its file extension.
+
+Include one annotation per unique document that directly informed the code.
+
+For example:
+
+```python
+# @skill:ibl-load:references/bwm_runtime_policy.md
+# @skill:ibl-anatomy:SKILL.md
+```
+
 ## Required Load Packets
 
 Empirical IBL analysis project:
