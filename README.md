@@ -71,6 +71,38 @@ The expected user path is to work from your own fork:
 4. **Type `install`** to have the agent help you complete installation by downloading data files and installing other required tools.
 5. **Ask a scientific question about IBL data.**
 
+### Optional MCP integration
+
+The IBL agent provides a local Model Context Protocol (MCP) server that exposes scientific capabilities to compatible AI agents.
+
+Currently, the server supports:
+- Retrieval of IBL scientific skills.
+- Retrieval of supporting reference documentation.
+- Optional instrumentation of skill retrieval through OpenTelemetry.
+
+MCP integration is optional. Users who do not enable the MCP server can continue using the existing filesystem-based skill retrieval workflow.
+
+**Claude Code**
+
+After completing the standard installation, run the following commands from the repository root:
+```bash
+uv sync
+
+claude mcp add ibl -- uv run ibl-mcp
+```
+
+Verify that the server is connected:
+```bash
+claude mcp list
+```
+
+Restart Claude Code from the repository root. When the MCP tools are available, the agent is instructed to use them for skill and reference retrieval.
+
+To disable the integration, run:
+```bash
+claude mcp remove ibl
+```
+
 ## Publishing Reports
 
 After the agent writes a final HTML report, it can publish the report to a
