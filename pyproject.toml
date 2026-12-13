@@ -23,6 +23,9 @@ dependencies = [
   "ibllib>=4.1.1",
   "boto3>=1.34",
   "requests>=2.31",
+  "opentelemetry-api",
+  "opentelemetry-sdk",
+  "mcp>=2.2.0",
 ]
 
 [project.optional-dependencies]
@@ -51,6 +54,7 @@ dev = [
 
 [project.scripts]
 ibl-ai-agent = "ibl_ai_agent.cli:app"
+ibl-mcp = "ibl_ai_agent.mcp_server:main"
 
 [tool.setuptools]
 package-dir = {"" = "."}
