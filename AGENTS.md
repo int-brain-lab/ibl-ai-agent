@@ -47,6 +47,18 @@ Be terse. State results and decisions directly; do not restate context or recap 
 
 Only mention reading a skill or reference file when it materially changes what the user should expect (large file, changed plan) — not as a routine announcement for every read.
 
+## Skill and reference loading
+
+When IBL skill retrieval tools are available:
+
+- Retrieve relevant skill instructions using the get_skill MCP tool before implementing the associated scientific analysis.
+- Retrieve supporting reference documents using the get_reference MCP tool, providing the skill name and relative reference path.
+- Follow progressive disclosure: retrieve only the skills and references relevant to the current task.
+- Do not read skill or reference files directly using filesystem tools or shell commands. Use the designated MCP tools for all skill and reference retrieval.
+- If a retrieval fails, report the failure rather than silently bypassing the MCP interface.
+
+When IBL skill retrieval tools are unavailable, proceed using the available context and scientific knowledge without attempting to retrieve skill documents through alternative mechanisms.
+
 ## Traceability
 
 To support code maintainability and provenance, annotate code that draws directly on skill documentation using:
@@ -133,6 +145,7 @@ normalizes their slugs for URLs.
 - `<project_root>/<project_slug>/report.qmd` for Quarto source; optional `report.pdf` alongside it when requested
 - `<project_root>/<project_slug>/report/` for the rendered HTML report (`report.html`), public `manifest.json` metadata (see `skills/ibl-report/SKILL.md`), and required web assets only; keep source documents and private notes outside this publishable directory
 - `<project_root>/<project_slug>/instruction-suggestions.md` for proposed durable guidance changes, when useful
+- `<project_root>/<project_slug>/telemetry/` for structured telemetry data recording skill and reference retrievals in `skill_retrievals.jsonl`.
 
 ## File naming
 
