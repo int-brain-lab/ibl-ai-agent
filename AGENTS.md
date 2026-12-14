@@ -57,7 +57,7 @@ When IBL skill retrieval tools are available:
 - Do not read skill or reference files directly using filesystem tools or shell commands. Use the designated MCP tools for all skill and reference retrieval.
 - If a retrieval fails, report the failure rather than silently bypassing the MCP interface.
 
-When IBL skill retrieval tools are unavailable, proceed using the available context and scientific knowledge without attempting to retrieve skill documents through alternative mechanisms.
+When IBL skill retrieval tools are unavailable, retrieve the required skill and reference documents directly from the repository filesystem.
 
 ## Traceability
 
@@ -145,7 +145,6 @@ normalizes their slugs for URLs.
 - `<project_root>/<project_slug>/report.qmd` for Quarto source; optional `report.pdf` alongside it when requested
 - `<project_root>/<project_slug>/report/` for the rendered HTML report (`report.html`), public `manifest.json` metadata (see `skills/ibl-report/SKILL.md`), and required web assets only; keep source documents and private notes outside this publishable directory
 - `<project_root>/<project_slug>/instruction-suggestions.md` for proposed durable guidance changes, when useful
-- `<project_root>/<project_slug>/telemetry/` for structured telemetry data recording skill and reference retrievals in `skill_retrievals.jsonl`.
 
 ## File naming
 
