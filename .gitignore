@@ -30,4 +30,6 @@ questions/projects/**/_tmp/
 projects/*
 data/*
 pytest.ini
+# Local telemetry
+.telemetry/
 

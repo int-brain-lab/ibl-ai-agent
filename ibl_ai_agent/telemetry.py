@@ -1,21 +1,41 @@
 import os
+import uuid
+from pathlib import Path
+from datetime import datetime, timezone
 
 from opentelemetry import trace
+from opentelemetry.sdk.resources import Resource
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import (
     SimpleSpanProcessor,
     ConsoleSpanExporter,
 )
 
+TELEMETRY_DIR = Path(__file__).resolve().parents[1] / ".telemetry"
+
 
 def setup_telemetry():
-    if os.getenv("IBL_TELEMETRY_ENABLED", "true").lower() != "true":
+    if os.getenv("IBL_TELEMETRY_ENABLED", "false").lower() != "true":
         return
 
-    provider = TracerProvider()
+    instance_id = str(uuid.uuid4())
+    timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
 
-    output = open(
-        os.getenv("IBL_TELEMETRY_FILE", "ibl_traces.jsonl"),
+    output_path = Path(os.getenv(
+        "IBL_TELEMETRY_FILE",
+        str(TELEMETRY_DIR / f"{timestamp}_{instance_id}.jsonl"),
+    )).expanduser()
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    provider = TracerProvider(
+        resource=Resource.create({
+            "service.name": "ibl-mcp",
+            "ibl.server.instance_id": instance_id,
+        })
+    )
+
+    output = output_path.open(
         "a",
         encoding="utf-8",
     )
