@@ -103,6 +103,17 @@ To disable the integration, run:
 claude mcp remove ibl
 ```
 
+**Optional telemetry**
+
+Telemetry is disabled by default. To enable it, set `IBL_TELEMETRY_ENABLED=true` in the environment where the MCP server runs:
+
+```bash
+IBL_TELEMETRY_ENABLED=true claude # or codex
+```
+The MCP server must be configured and started by the agent with this variable in its environment.
+
+Spans are stored as timestamped JSONL files in the repository's `.telemetry/` directory. The IBL agent does not configure remote telemetry collection.
+
 ## Publishing Reports
 
 After the agent writes a final HTML report, it can publish the report to a
