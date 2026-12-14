@@ -4,8 +4,6 @@ from pathlib import Path
 import hashlib
 import uuid
 
-from ibl_ai_agent.telemetry import setup_telemetry
-
 tracer = trace.get_tracer("ibl.skills")
 
 SKILLS_DIR = Path(__file__).resolve().parents[1] / "skills"
@@ -70,24 +68,3 @@ def load_reference(
         reference_path,
         "reference"
     )
-
-
-if __name__ == "__main__":
-    import argparse
-
-    parser = argparse.ArgumentParser()
-    parser.add_argument("skill_name")
-    parser.add_argument("--reference", default=None)
-    args = parser.parse_args()
-
-    setup_telemetry()
-
-    try:
-        if args.reference:
-            print(load_reference(args.skill_name, args.reference))
-        else:
-            print(load_skill(args.skill_name))
-    finally:
-        provider = trace.get_tracer_provider()
-        if hasattr(provider, "shutdown"):
-            provider.shutdown()
