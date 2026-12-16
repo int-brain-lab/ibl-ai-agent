@@ -47,6 +47,19 @@ Be terse. State results and decisions directly; do not restate context or recap 
 
 Only mention reading a skill or reference file when it materially changes what the user should expect (large file, changed plan) — not as a routine announcement for every read.
 
+## Skill and reference loading
+
+Follow progressive disclosure: retrieve only the skills and references relevant to the current task.
+
+When IBL skill retrieval tools are available:
+
+- Retrieve relevant skill instructions using the get_skill MCP tool before implementing the associated scientific analysis.
+- Retrieve supporting reference documents using the get_reference MCP tool, providing the skill name and relative reference path.
+- Do not read skill or reference files directly using filesystem tools or shell commands. Use the designated MCP tools for all skill and reference retrieval.
+- If a retrieval fails, report the failure rather than silently bypassing the MCP interface.
+
+When IBL skill retrieval tools are unavailable, retrieve the required skill and reference documents directly from the repository filesystem.
+
 ## Traceability
 
 To support code maintainability and provenance, annotate code that draws directly on skill documentation using:
