@@ -11,21 +11,20 @@ from ibl_ai_agent.skill_loader import (
 SKILLS_DIR = Path(__file__).resolve().parents[1] / "skills"
 
 @pytest.mark.parametrize(
-    "skill_name, resource_path, resource_type, result",
+    "skill_name, resource_path, result",
     [
-        ("ibl-load", "SKILL.md", "skill", True),
-        ("ibl-load", "references/brain_regions_qc.md", "reference", True),
-        ("ibl-load", "../SKILL.md", "skill", False),
+        ("ibl-load", "SKILL.md", True),
+        ("ibl-load", "references/brain_regions_qc.md", True),
+        ("ibl-load", "../SKILL.md", False),
     ]
 )
-def test_load_resource_relative_path(skill_name, resource_path, resource_type, result):
+def test_load_resource_relative_path(skill_name, resource_path, result):
     if result:
-        content = _load_resource(skill_name, resource_path, resource_type)
+        content = _load_resource(skill_name, resource_path)
         assert isinstance(content, str)
     else:
         with pytest.raises(ValueError):
-            _load_resource(skill_name, resource_path, resource_type)
-
+            _load_resource(skill_name, resource_path)
 @pytest.mark.parametrize(
     "skill_name",
     [
