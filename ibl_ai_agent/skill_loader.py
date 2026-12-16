@@ -1,10 +1,4 @@
-from opentelemetry import trace
-from opentelemetry.trace.status import Status, StatusCode
 from pathlib import Path
-import hashlib
-import uuid
-
-tracer = trace.get_tracer("ibl.skills")
 
 SKILLS_DIR = Path(__file__).resolve().parents[1] / "skills"
 
@@ -12,49 +6,28 @@ SKILLS_DIR = Path(__file__).resolve().parents[1] / "skills"
 def _load_resource(
     skill_name: str,
     resource_path: str,
-    resource_type: str,
 ) -> str:
+    """Load a resource associated with a skill."""
+    registry = {
+        p.parent.relative_to(SKILLS_DIR).as_posix(): p
+        for p in SKILLS_DIR.rglob("SKILL.md")
+    }
 
-    with tracer.start_as_current_span(
-        f"{resource_type}.load"
-    ) as span:
+    skill_dir = registry[skill_name].parent.resolve()
+    path = (skill_dir / resource_path).resolve()
 
-        span.set_attribute("skill.name", skill_name)
-        span.set_attribute("resource.path", resource_path)
-        span.set_attribute("resource.type", resource_type)
+    if not path.is_relative_to(skill_dir):
+        raise ValueError("Invalid resource path")
 
-        registry = {
-            p.parent.relative_to(SKILLS_DIR).as_posix(): p
-            for p in SKILLS_DIR.rglob("SKILL.md")
-        }
+    content = path.read_text(encoding="utf-8")
 
-        skill_dir = registry[skill_name].parent.resolve()
-        path = (skill_dir / resource_path).resolve()
-
-        if not path.is_relative_to(skill_dir):
-            raise ValueError("Invalid resource path")
-
-        content = path.read_text(encoding="utf-8")
-
-        span.set_attribute(
-            "resource.version",
-            hashlib.sha256(content.encode()).hexdigest()
-        )
-
-        span.set_attribute(
-            "resource.retrieval_id", str(uuid.uuid4())
-        )
-
-        span.add_event(f"{resource_type}.loaded")
-        span.set_status(Status(StatusCode.OK))
-
-        return content
+    return content
 
 
 def load_skill(skill_name: str) -> str:
     """Load the main SKILL.md file."""
     return _load_resource(
-        skill_name, "SKILL.md", "skill"
+        skill_name, "SKILL.md"
     )
 
 
@@ -66,5 +39,4 @@ def load_reference(
     return _load_resource(
         skill_name,
         reference_path,
-        "reference"
     )

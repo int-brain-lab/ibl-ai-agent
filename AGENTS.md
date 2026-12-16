@@ -49,11 +49,12 @@ Only mention reading a skill or reference file when it materially changes what t
 
 ## Skill and reference loading
 
+Follow progressive disclosure: retrieve only the skills and references relevant to the current task.
+
 When IBL skill retrieval tools are available:
 
 - Retrieve relevant skill instructions using the get_skill MCP tool before implementing the associated scientific analysis.
 - Retrieve supporting reference documents using the get_reference MCP tool, providing the skill name and relative reference path.
-- Follow progressive disclosure: retrieve only the skills and references relevant to the current task.
 - Do not read skill or reference files directly using filesystem tools or shell commands. Use the designated MCP tools for all skill and reference retrieval.
 - If a retrieval fails, report the failure rather than silently bypassing the MCP interface.
 

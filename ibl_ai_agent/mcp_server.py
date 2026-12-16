@@ -4,7 +4,6 @@ from ibl_ai_agent.skill_loader import (
     load_skill,
     load_reference,
 )
-from ibl_ai_agent.telemetry import setup_telemetry
 
 mcp = MCPServer("ibl")
 
@@ -22,7 +21,6 @@ def get_reference(
     return load_reference(skill_name, reference_path)
 
 def main():
-    setup_telemetry()
     mcp.run(transport="stdio")
 
 if __name__ == "__main__":
