@@ -41,6 +41,7 @@ Use this for:
 - chunked, memory-safe reads: `sr[s0:s1, :]` → `(n_samples, nc)` float32 volts (never loads the whole file)
 - `bin_channels=4` to sum adjacent channels (384 to 96 bins; 96 to 24 bins) for brainwide sweeps
 - session-clock alignment via `sr.times` when `sr.t0` is finite; per-channel region/coords via `sr.channels`; PID list via `LFPackReader.recordings(h5)`
+- time-resolved band power (delta to gamma envelopes, LFP regimes): `skills/ibl-neuropixel/references/lfp_band_power.md`
 
 `lfpack` is an optional extra (`ibl-ai-agent[lfp]`), not installed by default. Before first use,
 check whether `import lfpack` succeeds; if not, tell the user and offer to run

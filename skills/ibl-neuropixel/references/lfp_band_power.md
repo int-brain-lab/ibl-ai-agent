@@ -13,6 +13,9 @@ Use for LFP regime / band-power questions on `bwm_lfp` (250 Hz) data.
 
 On lfpack data, upper edge should be capped at 90 Hz, below the 100 Hz compression `fmax` and the 125 Hz Nyquist.
 
+### Not the ephys-atlas bands
+`ibleatools` (`ephysatlas.features.BANDS`, `lf()`) defines different bands for static per-channel atlas features: delta 0-4, theta 4-10, alpha 8-12 (overlaps theta), beta 15-30, gamma 30-90, lfp 0-90 Hz. Its `psd_<band>` values are one number per channel: a periodogram over the whole snippet, cosine-weighted band average, in dB; `psd_residual_<band>` is the same relative to a specparam 1/f fit. This note's envelope is a time series. Do not compare values across the two definitions; state which one an analysis uses.
+
 ## Method
 1. Zero-phase band-pass: 4th-order Butterworth, `sosfiltfilt`, per channel.
 2. Envelope: `abs(hilbert(filtered))` (analytic amplitude).
