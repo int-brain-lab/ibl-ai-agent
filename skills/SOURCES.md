@@ -40,6 +40,9 @@ External sources used when drafting retained IBL skill references. Use this for 
 - https://docs.internationalbrainlab.org/atlas_working_with_ibllib_atlas.html
 - https://docs.internationalbrainlab.org/atlas_plotting_scalar_on_slice.html
 - https://docs.internationalbrainlab.org/_autosummary/iblatlas.plots.html
+- https://figshare.com/articles/online_resource/Spike_sorting_pipeline_for_the_International_Brain_Laboratory/19705522
+- https://github.com/SteinmetzLab/slidingRefractory
+- https://github.com/int-brain-lab/ibllib/blob/master/brainbox/metrics/single_units.py
 
 ## ibl-analyze
 
@@ -87,3 +90,9 @@ External sources used when drafting retained IBL skill references. Use this for 
 - https://github.com/int-brain-lab/ibl-neuropixel
 - https://github.com/int-brain-lab/ibl-neuropixel/blob/main/README.md
 - https://docs.internationalbrainlab.org/_autosummary/brainbox.io.spikeglx.html
+
+`ibl-neuropixel/references/lfp_band_power.md`:
+- https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.butter.html
+- https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.sosfiltfilt.html
+- https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.hilbert.html
+- https://github.com/int-brain-lab/ibleatools/blob/main/src/ephysatlas/features.py
