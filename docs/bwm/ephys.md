@@ -400,6 +400,39 @@ Rules:
 - preserve stable source-derived anatomy mapping semantics in schema documentation
 - store null Beryl/Cosmos values rather than synthetic coarse labels when mapping is ambiguous
 
+#### Unit QC: what `label` means
+
+`label` is the IBL single-unit QC score from
+`brainbox.metrics.single_units.compute_labels`, **not** the Kilosort label: that
+one is a separate column, `ks2_label` (`good` / `mua`), in the root `clusters.pqt`.
+`label` is the fraction of three tests a unit passes, so it takes the values 0, 1/3,
+2/3 or 1:
+
+| test | passes when | `bitwise_fail` bit |
+|---|---|---|
+| sliding refractory period | `max_confidence >= 90` (`slidingRP_viol == 1`: despite the name, 1 means pass) | 1 |
+| noise cutoff (amplitude distribution not truncated at detection threshold) | `noise_cutoff < 5` | 2 |
+| amplitude | `amp_median > 50 µV` (`amp_median` is in volts) | 4 |
+
+`bitwise_fail` is the sum of the bits of the failed tests: 0 = all pass, 7 = all
+fail. The good-unit rule `label >= 1.0` keeps units passing all three.
+
+Counts in the 1.2.1 root `clusters.pqt` (621,733 clusters):
+
+| `label` | clusters | of which `ks2_label == "good"` |
+|---|---|---|
+| 0 | 112,878 | 2,815 |
+| 1/3 | 255,535 | 15,090 |
+| 2/3 | 177,612 | 65,000 |
+| 1 | 75,708 | 66,244 |
+
+`metadata/units.parquet` holds 75,395 units: the `label == 1` clusters minus
+those in `void`/`root` (307) and a few on insertions outside the release roster.
+Kilosort's label and the IBL label disagree substantially: about 12.5% of included
+units are Kilosort `mua`, and most Kilosort `good` units fail the IBL QC. Do not
+substitute one for the other. The `labels` column (0-3) is neither and is not
+used for inclusion.
+
 ### `metadata/channels.parquet`
 
 One row per channel.

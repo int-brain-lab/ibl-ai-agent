@@ -10,6 +10,11 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- `ibl-neuropixel` reference `lfp_band_power.md`: time-resolved LFP band power
+  (band-pass + log Hilbert envelope) on `bwm_lfp`, and how its bands differ
+  from the ephys-atlas `BANDS`.
+- `docs/bwm/ephys.md` defines the unit QC `label` (IBL 3-test score, not
+  Kilosort's `ks2_label`), its `bitwise_fail` bits and the 1.2.1 counts.
 - `bwm_behavior` dataset version 2.0.0 with wheel recovery for all 459 sessions
   and Lightning Pose preferred over DeepLabCut per camera.
 - `bwm_lfp` dataset version 1.0.0 (standard-compression tier only): opt-in

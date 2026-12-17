@@ -24,7 +24,7 @@ Use `load_spike_sorting(good_units=True)` only when loader-side filtering is sci
 ## QC Contract
 - Ensure region/acronym and unit id are available before region-level aggregation.
 - Enforce numeric dtype for rate, latency, width, and depth fields.
-- State QC filter used (`is_good`, `label`, `clusters.metrics`, or loader-side good units).
+- State QC filter used (`is_good`, `label`, `clusters.metrics`, or loader-side good units). `label` is the IBL 3-test QC score, not Kilosort's `ks2_label`; see "Unit QC: what `label` means" in `docs/bwm/ephys.md`.
 - Use per-cluster amplitudes for unit filtering; do not filter units directly on raw per-spike amplitudes without aggregation.
 - Missing probe data may be skipped with warning if the metric allows; missing region labels make region metrics non-computable for that session.
 
