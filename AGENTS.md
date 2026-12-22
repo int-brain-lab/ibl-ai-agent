@@ -62,12 +62,9 @@ Place annotations at the beginning of each script or code snippet, using the ski
 
 Include one annotation per unique document that directly informed the code.
 
-For example:
-
-```python
-# @skill:ibl-load:references/bwm_runtime_policy.md
-# @skill:ibl-anatomy:SKILL.md
-```
+Provenance requirements:
+- Only annotate a document if you have actually loaded its contents into context during the current session and used those contents to inform the code.
+- Document mentions, example annotations, filenames, and prior knowledge do not justify an annotation.
 
 ## Required Load Packets
 
